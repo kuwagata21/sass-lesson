@@ -1,0 +1,70 @@
+// Section 9 SASS PUZZLE
+@use 'variable' as var;
+@use 'mixin';
+
+* {
+  box-sizing: border-box;
+}
+
+.wrapper {
+  width: 400px;
+}
+
+.header {
+  width: 400px;
+  height: 100px;
+  padding: 20px;
+  background-color: var.$navy;
+
+  &__boxes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    width: fit-content;
+    margin-left: auto;
+    padding: 10px;
+    background-color: var.$white;
+  }
+
+  &__box {
+    width: 40px;
+    height: 40px;
+
+    @include mixin.boxColors;
+  }
+}
+
+.content {
+  display: flex;
+}
+
+.sidebar {
+  width: 150px;
+  height: 250px;
+  background-color: var.$green;
+}
+
+.main {
+  width: 250px;
+  height: 250px;
+  padding: 40px;
+  background-color: var.$red;
+
+  &__box {
+    width: 140px;
+    height: 40px;
+    border: 5px solid var.$white;
+
+    @include mixin.boxColors;
+
+    &:not(:first-child) {
+      margin-top: 10px;
+    }
+  }
+}
+
+.footer {
+  width: 400px;
+  height: 100px;
+  background-color: var.$brown;
+}

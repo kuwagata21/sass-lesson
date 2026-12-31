@@ -1,0 +1,13 @@
+// Section 9 SASS PUZZLE
+@use 'sass:list';
+@use 'variable' as var;
+
+@mixin boxColors {
+  @each $className in var.$classNames {
+    $index: list.index(var.$classNames, $className);
+
+    &.is-#{$className} {
+      background-color: list.nth(var.$buttonColor, $index);
+    }
+  }
+}
